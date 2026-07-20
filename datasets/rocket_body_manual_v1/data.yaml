@@ -1,0 +1,7 @@
+path: datasets/rocket_body_manual_v1
+train: train/images
+val: valid/images
+test: test/images
+
+names:
+  0: Rocket Body

@@ -1,0 +1,9 @@
+project_root: .
+
+yolo_weights: models/yolo/indoor_drone_yolo11n_e30_best.pt
+
+sam2_project: third_party
+sam2_checkpoint: models/sam2/checkpoints/sam2.1_hiera_small.real.pt
+sam2_config: third_party/sam2/configs/sam2.1/sam2.1_hiera_s.yaml
+
+default_output: outputs/camera_2

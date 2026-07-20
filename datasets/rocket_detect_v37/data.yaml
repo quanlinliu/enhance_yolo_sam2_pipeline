@@ -1,0 +1,14 @@
+path: /Users/liuquanlin/Desktop/实习.nosync/rocket_yolo_sam2/datasets/rocket_detect_v37
+train: train/images
+val: valid/images
+test: test/images
+
+nc: 3
+names: ['Engine Flames', 'Rocket Body', 'Space']
+
+roboflow:
+  workspace: nasaspaceflight
+  project: rocket-detect
+  version: 37
+  license: CC BY 4.0
+  url: https://universe.roboflow.com/nasaspaceflight/rocket-detect/dataset/37

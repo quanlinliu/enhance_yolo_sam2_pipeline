@@ -1,0 +1,11 @@
+project_root: ..
+
+yolo_weights: models/yolo/rocket_body_yolo11_best.pt
+target_classes:
+  - Rocket Body
+
+sam2_project: third_party
+sam2_checkpoint: models/sam2/checkpoints/sam2.1_hiera_small.real.pt
+sam2_config: third_party/sam2/configs/sam2.1/sam2.1_hiera_s.yaml
+
+default_output: outputs

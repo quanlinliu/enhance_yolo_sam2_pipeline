@@ -1,0 +1,8 @@
+ultralytics
+opencv-python-headless
+numpy
+Pillow
+torch
+PyYAML
+hydra-core
+iopath
