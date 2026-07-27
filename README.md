@@ -1,20 +1,52 @@
-# enhance_yolo_sam2_pipeline
+# Rocket YOLO-SAM2 Pipeline
 
-Local rocket image enhancement, detection, and segmentation pipeline.
+Local rocket image enhancement, detection, and segmentation pipeline built around `YOLO` and `SAM2`.
+
+This repository is the final public version of the project line. It combines image enhancement, rocket-body detection, prompt filtering, and SAM2 mask generation into one local runtime workflow with reproducible outputs.
+
+## Highlights
+
+- Fully local runtime with no cloud API dependency
+- `YOLO` detection followed by `SAM2` segmentation
+- Built-in image enhancement before detection
+- Rejects non-target classes such as `Engine Flames`
+- Supports merged-box prompting or per-box prompting
+- Includes optional training flow for the rocket detector
+
+## Preview
+
+### YOLO detection result
+
+![YOLO detection preview](outputs/sample_rocket.before-kylin-portable-fix-20260719/03_yolo/yolo_boxes.jpg)
+
+### SAM2 segmentation result
+
+![SAM2 segmentation preview](outputs/sample_rocket.before-kylin-portable-fix-20260719/04_sam2/result.jpg)
+
+## Pipeline Overview
 
 The runtime flow is:
 
-1. Load an input image.
-2. Enhance the image inside this project with the OpenCV enhancement module.
-3. Detect `Rocket Body` boxes on the enhanced image with the local YOLO weights.
-4. Pass accepted YOLO boxes into the local SAM2 checkpoint on the enhanced image.
-5. Save the original image, enhanced image, boxes, masks, overlays, and CSV metadata under `outputs/`.
+1. load an input image
+2. enhance the image with the local OpenCV enhancement module
+3. detect `Rocket Body` boxes with the local YOLO checkpoint
+4. pass accepted boxes into the local SAM2 checkpoint
+5. save the original image, enhanced image, detections, masks, overlays, and CSV metadata under `outputs/`
 
-No cloud API is required at runtime. The project expects the model files and `third_party/sam2/` source to be present on disk.
+## Main Features
+
+| Feature | Description |
+|---|---|
+| Enhancement | Improves the source image before detection |
+| YOLO filtering | Keeps accepted `Rocket Body` detections and rejects irrelevant classes |
+| SAM2 prompting | Supports merged long-box prompting or separate accepted boxes |
+| Pure SAM2 mode | Runs one-point SAM2 inference without YOLO for quick testing |
+| Training script | Retrains the local rocket detector when the dataset is present |
+| Exported artifacts | Saves images, masks, overlays, boxes, and CSV summaries |
 
 ## Required Local Assets
 
-Keep these files/directories when copying this project to another computer:
+Keep these files and directories when copying the project to another computer:
 
 ```text
 configs/paths.yaml
@@ -33,7 +65,7 @@ datasets/rocket_detect_v37/
 models/yolo/yolov8n_base.pt
 ```
 
-## Setup On A New Computer
+## Quick Start
 
 From the project root:
 
@@ -57,7 +89,7 @@ bash scripts/run_pipeline.sh \
 
 `--source` can point to one image or a folder of images.
 
-By default, accepted `Rocket Body` detections are merged into one enlarged long prompt box before SAM2. Non-rocket classes such as `Engine Flames` are rejected and do not enter SAM2. Use `--no-merge-box` to keep separate accepted boxes.
+By default, accepted `Rocket Body` detections are merged into one enlarged long prompt box before SAM2. Non-target classes such as `Engine Flames` are rejected and do not enter SAM2. Use `--no-merge-box` to keep separate accepted boxes.
 
 To send every YOLO detection into SAM2, run with:
 
@@ -136,5 +168,5 @@ models/yolo/rocket_body_yolo11_best.pt
 - `runs/` and `outputs/` are generated results and can be deleted when you only want a clean runtime package.
 - `detections.csv` stores YOLO boxes and acceptance status.
 - `segmentation.csv` stores SAM2 score and mask pixel count.
-- This pipeline accepts only `Rocket Body` boxes for SAM2 prompts.
+- This pipeline accepts only `Rocket Body` boxes for SAM2 prompts by default.
 - The Rocket Detect dataset has three labels: `Engine Flames`, `Rocket Body`, and `Space`.
